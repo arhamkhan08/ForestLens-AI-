@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ForestLens AI
 
-## Getting Started
+ForestLens AI is a full-stack forest-cover alert triage application built with Next.js, React, Leaflet, Recharts, Zod, and Supabase-compatible APIs.
 
-First, run the development server:
+## Features
+
+- Operational overview dashboard
+- Filterable alert explorer
+- Interactive OpenStreetMap forest alert map
+- Cluster and review-priority explanations
+- Investigation workspace with labelled demonstration imagery
+- Human review decisions with required dismissal reasons
+- Audit history
+- Responsive application shell
+
+## Local setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app runs in sample-data mode without credentials. Synthetic records are explicitly labelled and are not live satellite observations.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Copy `.env.example` to `.env.local`. Supabase and AI variables are optional for the demo. Never expose service-role or AI keys to browser code.
 
-To learn more about Next.js, take a look at the following resources:
+## Database setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create a separate Supabase project, then run `supabase/migrations/001_forestlens.sql` in the Supabase SQL editor. Connect the project by setting `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The current hackathon demo store uses seed records in `lib/sample-data.ts`. It is replaceable with a Supabase-backed repository.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev` - local development
+- `npm run build` - production build
+- `npm run lint` - lint
+- `npm start` - production server
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo workflow
+
+1. Open Overview.
+2. Open Forest Map and select an alert.
+3. Investigate `FL-2026-1796` for a false-positive seasonal-change scenario.
+4. Record a Dismissed decision with the Seasonal vegetation change reason.
+5. Open Audit History and verify the entry.
+6. Refresh to verify the updated record.
+
+## Known limitations
+
+- Supabase credentials are optional and may be connected later; sample mode does not require database access.
+- The map uses OpenStreetMap tiles and must not be interpreted as dated satellite evidence.
+- Dated imagery is synthetic demonstration imagery, not real observation data.
+- Review priority is deterministic and explainable, not a probability of illegal activity.
